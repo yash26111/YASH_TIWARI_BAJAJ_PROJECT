@@ -1,0 +1,42 @@
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <h1>Customers</h1>
+      <p>Manage and view registered customers.</p>
+    </div>
+  </div>
+
+  <div class="table-container">
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <table *ngIf="customers.length > 0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Full Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Monthly Income</th>
+          <th>Employment Type</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let customer of customers">
+          <td>{{ customer.id }}</td>
+          <td>{{ customer.fullName }}</td>
+          <td>{{ customer.email }}</td>
+          <td>{{ customer.phone }}</td>
+          <td>₹{{ customer.monthlyIncome }}</td>
+          <td>{{ customer.employmentType }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p *ngIf="customers.length === 0 && !errorMessage">
+      No customers found.
+    </p>
+  </div>
+</div>

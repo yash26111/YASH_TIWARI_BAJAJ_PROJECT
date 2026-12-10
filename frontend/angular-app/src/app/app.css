@@ -1,0 +1,108 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: #f4f6fb;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 240px;
+  background: #172554;
+  color: white;
+  padding: 30px 20px;
+}
+
+.sidebar h2 {
+  font-size: 27px;
+  margin-bottom: 45px;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar a {
+  padding: 14px;
+  color: #cbd5e1;
+  text-decoration: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background: #2563eb;
+  color: white;
+}
+
+/* Main content */
+.main-content {
+  flex: 1;
+  padding: 35px;
+}
+
+header {
+  margin-bottom: 35px;
+}
+
+header h1 {
+  font-size: 30px;
+  color: #172554;
+  margin-bottom: 10px;
+}
+
+header p {
+  color: #64748b;
+}
+
+/* Dashboard cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-bottom: 35px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.card h3 {
+  color: #64748b;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.card h2 {
+  font-size: 30px;
+  color: #2563eb;
+}
+
+/* Recent loans */
+.loan-section {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  min-height: 180px;
+}
+
+.loan-section h2 {
+  color: #172554;
+  margin-bottom: 20px;
+}
+
+.loan-section p {
+  color: #64748b;
+}
