@@ -1,1 +1,57 @@
-<p>loans works!</p>
+<div class="page-container">
+
+  <div class="page-header">
+    <div>
+      <h1>Loans</h1>
+      <p>Manage and view all loan applications.</p>
+    </div>
+
+    <button class="refresh-btn" (click)="loadLoans()">
+      Refresh
+    </button>
+  </div>
+
+  <div class="table-container">
+
+    <p *ngIf="loading">Loading loans...</p>
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <table *ngIf="loans.length > 0 && !loading">
+
+      <thead>
+        <tr>
+          <th>Loan ID</th>
+          <th>Customer ID</th>
+          <th>Loan Type</th>
+          <th>Loan Amount</th>
+          <th>Interest Rate</th>
+          <th>Tenure (Months)</th>
+          <th>Status</th>
+          <th>Application Date</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let loan of loans">
+          <td>{{ loan.id }}</td>
+          <td>{{ loan.customerId }}</td>
+          <td>{{ loan.loanType }}</td>
+          <td>₹{{ loan.loanAmount | number:'1.2-2' }}</td>
+          <td>{{ loan.interestRate }}%</td>
+          <td>{{ loan.tenureMonths }}</td>
+          <td>{{ loan.loanStatus }}</td>
+          <td>{{ loan.applicationDate }}</td>
+        </tr>
+      </tbody>
+
+    </table>
+
+    <p *ngIf="loans.length === 0 && !loading && !errorMessage">
+      No loans found.
+    </p>
+
+  </div>
+</div>
