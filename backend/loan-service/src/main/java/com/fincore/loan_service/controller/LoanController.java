@@ -9,10 +9,12 @@ import org.springframework.web.bind.annotation.*;
 
 import com.fincore.loan_service.entity.Loan;
 import com.fincore.loan_service.service.LoanService;
-
+import org.springframework.web.bind.annotation.CrossOrigin;
 
 @RestController
 @RequestMapping("/api/loans")
+@CrossOrigin(origins = "http://localhost:4200")
+
 public class LoanController {
 
     private final LoanService loanService;

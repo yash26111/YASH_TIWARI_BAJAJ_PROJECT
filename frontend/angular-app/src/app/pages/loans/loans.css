@@ -1,83 +1,277 @@
-.page-container {
-  padding: 30px;
-  width: 100%;
-  box-sizing: border-box;
+/* =================================
+   FINCORE LOAN MANAGEMENT
+================================= */
+
+:host {
+  display: block;
+  min-height: 100%;
+  background: #f4f6fc;
 }
+
+.page-container {
+  max-width: 1600px;
+  margin: auto;
+  padding: 34px 38px;
+  color: #172554;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* PAGE HEADER */
 
 .page-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 25px;
+  margin-bottom: 30px;
 }
 
 .page-header h1 {
   font-size: 32px;
-  margin: 0 0 8px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
   color: #172554;
+  margin: 0 0 8px;
 }
 
 .page-header p {
-  margin: 0;
-  color: #64748b;
+  color: #77839b;
   font-size: 15px;
+  margin: 0;
 }
 
+/* REFRESH BUTTON */
+
 .refresh-btn {
-  background: #2563eb;
+  padding: 12px 23px;
+  background: linear-gradient(135deg, #3268ed, #2452cb);
   color: white;
   border: none;
-  padding: 11px 22px;
-  border-radius: 7px;
-  cursor: pointer;
+  border-radius: 9px;
   font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  box-shadow: 0 5px 12px rgba(37, 87, 213, 0.18);
+  transition: all 0.2s ease;
 }
 
 .refresh-btn:hover {
-  background: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(37, 87, 213, 0.25);
 }
 
+/* CARDS */
+
 .table-container {
-  background: white;
-  padding: 20px;
-  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e9edf5;
+  border-radius: 16px;
+  padding: 30px;
+  margin-bottom: 30px;
+  box-shadow: 0 5px 25px rgba(30, 50, 90, 0.045);
+  overflow: hidden;
+}
+
+.table-container h2 {
+  font-size: 21px;
+  font-weight: 700;
+  color: #172554;
+  margin: 0 0 25px;
+}
+
+/* LOAN FORM */
+
+form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 23px;
+}
+
+form label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #344363;
+  align-self: end;
+  margin-bottom: -5px;
+}
+
+form input,
+form select {
+  width: 100%;
+  box-sizing: border-box;
+  height: 47px;
+  padding: 0 15px;
+  border: 1px solid #dce3ef;
+  border-radius: 9px;
+  background: #fbfcff;
+  color: #263653;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+form input:focus,
+form select:focus {
+  background: #ffffff;
+  border-color: #3268e9;
+  box-shadow: 0 0 0 4px rgba(50, 104, 233, 0.10);
+}
+
+/* SUBMIT BUTTON */
+
+form button {
+  grid-column: 1 / -1;
+  justify-self: start;
+  min-width: 220px;
+  height: 47px;
+  padding: 0 24px;
+  margin-top: 12px;
+  background: linear-gradient(135deg, #3268ed, #2452cb);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  box-shadow: 0 5px 12px rgba(37, 87, 213, 0.18);
+  transition: all 0.2s ease;
+}
+
+form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(37, 87, 213, 0.25);
+}
+
+/* SUCCESS MESSAGE */
+
+.success-message {
+  margin-top: 18px;
+  padding: 13px 16px;
+  background: #e9f9ef;
+  border: 1px solid #c7efd5;
+  color: #167442;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ERROR MESSAGE */
+
+.error-message {
+  margin-top: 18px;
+  padding: 13px 16px;
+  background: #fff0f0;
+  border: 1px solid #ffd3d3;
+  color: #b42318;
+  border-radius: 9px;
+  font-size: 14px;
+}
+
+/* LOADING / EMPTY MESSAGE */
+
+.table-container > p {
+  color: #8290a8;
+  font-size: 14px;
+  padding: 12px 0;
+}
+
+/* TABLE RESPONSIVENESS */
+
+.table-container:has(table) {
   overflow-x: auto;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 850px;
+  text-align: left;
+  white-space: nowrap;
 }
 
 thead {
-  background: #eff6ff;
+  background: #f6f8fc;
 }
 
 th {
-  color: #1e3a8a;
-  font-weight: 600;
-  text-align: left;
-  padding: 14px;
-  white-space: nowrap;
+  padding: 17px 16px;
+  color: #64728b;
+  font-size: 12px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  border-bottom: 1px solid #e9edf5;
 }
 
 td {
-  padding: 14px;
-  border-bottom: 1px solid #e2e8f0;
-  color: #334155;
-  white-space: nowrap;
+  padding: 17px 16px;
+  font-size: 13.5px;
+  color: #53617a;
+  border-bottom: 1px solid #edf0f6;
+}
+
+tbody tr {
+  transition: background 0.2s ease;
 }
 
 tbody tr:hover {
-  background: #f8fafc;
+  background: #f7f9ff;
 }
 
-.error-message {
-  color: #dc2626;
-  background: #fef2f2;
-  padding: 12px;
-  border-radius: 6px;
-  margin-bottom: 15px;
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* LOAN STATUS BADGES */
+
+td:nth-child(7) {
+  font-weight: 700;
+}
+
+/* Pending */
+td:nth-child(7):has-text("PENDING") {
+  color: #b7791f;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .page-container {
+    padding: 25px 20px;
+  }
+
+  form {
+    grid-template-columns: 1fr;
+  }
+
+  form button {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .page-container {
+    padding: 20px 14px;
+  }
+
+  .table-container {
+    padding: 20px;
+    border-radius: 12px;
+  }
+
+  .page-header {
+    align-items: flex-start;
+    gap: 15px;
+    flex-direction: column;
+  }
+
+  .page-header h1 {
+    font-size: 26px;
+  }
+
+  .refresh-btn {
+    width: 100%;
+  }
+
+  form button {
+    width: 100%;
+  }
 }

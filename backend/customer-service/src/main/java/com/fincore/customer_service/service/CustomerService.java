@@ -6,6 +6,8 @@ import org.springframework.stereotype.Service;
 
 import com.fincore.customer_service.entity.Customer;
 import com.fincore.customer_service.repository.CustomerRepository;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class CustomerService {
@@ -28,9 +30,12 @@ public class CustomerService {
 
     // Get customer by ID
     public Customer getCustomerById(Long id) {
-        return customerRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Customer not found"));
-    }
+    return customerRepository.findById(id)
+            .orElseThrow(() -> new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Customer not found with ID: " + id
+            ));
+}
 
     // Update customer
     public Customer updateCustomer(Long id, Customer updatedCustomer) {

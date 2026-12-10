@@ -13,11 +13,70 @@
 
   <div class="table-container">
 
-    <p *ngIf="loading">Loading loans...</p>
+    <h2>Apply for a Loan</h2>
 
-    <div *ngIf="errorMessage" class="error-message">
+    <form (ngSubmit)="createLoan()">
+
+      <label>Customer ID</label>
+      <input
+        type="number"
+        name="customerId"
+        [(ngModel)]="newLoan.customerId"
+        required
+        min="1">
+
+      <label>Loan Type</label>
+      <select name="loanType" [(ngModel)]="newLoan.loanType">
+        <option value="PERSONAL">Personal</option>
+        <option value="HOME">Home</option>
+        <option value="EDUCATION">Education</option>
+        <option value="VEHICLE">Vehicle</option>
+      </select>
+
+      <label>Loan Amount (₹)</label>
+      <input
+        type="number"
+        name="loanAmount"
+        [(ngModel)]="newLoan.loanAmount"
+        required
+        min="1">
+
+      <label>Interest Rate (%)</label>
+      <input
+        type="number"
+        name="interestRate"
+        [(ngModel)]="newLoan.interestRate"
+        required
+        min="0"
+        step="0.1">
+
+      <label>Tenure (Months)</label>
+      <input
+        type="number"
+        name="tenureMonths"
+        [(ngModel)]="newLoan.tenureMonths"
+        required
+        min="1">
+
+      <button type="submit">Submit Loan Application</button>
+
+    </form>
+
+    <p class="success-message" *ngIf="successMessage">
+      {{ successMessage }}
+    </p>
+
+    <div class="error-message" *ngIf="errorMessage">
       {{ errorMessage }}
     </div>
+
+  </div>
+
+  <div class="table-container">
+
+    <h2>Loan Applications</h2>
+
+    <p *ngIf="loading">Loading loans...</p>
 
     <table *ngIf="loans.length > 0 && !loading">
 
@@ -28,7 +87,7 @@
           <th>Loan Type</th>
           <th>Loan Amount</th>
           <th>Interest Rate</th>
-          <th>Tenure (Months)</th>
+          <th>Tenure</th>
           <th>Status</th>
           <th>Application Date</th>
         </tr>
@@ -49,9 +108,10 @@
 
     </table>
 
-    <p *ngIf="loans.length === 0 && !loading && !errorMessage">
+    <p *ngIf="loans.length === 0 && !loading">
       No loans found.
     </p>
 
   </div>
+
 </div>

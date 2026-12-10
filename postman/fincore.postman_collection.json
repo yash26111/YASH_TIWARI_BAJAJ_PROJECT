@@ -1,0 +1,19 @@
+{
+  "info": {"name":"FinCore API","description":"Smoke tests; verify mappings against current controllers.","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable":[
+    {"key":"customerBaseUrl","value":"http://localhost:8081"},
+    {"key":"loanBaseUrl","value":"http://localhost:8082"},
+    {"key":"customerId","value":"1"}
+  ],
+  "item":[
+    {"name":"Customers","item":[
+      {"name":"List customers","request":{"method":"GET","url":"{{customerBaseUrl}}/api/customers"}},
+      {"name":"Get customer","request":{"method":"GET","url":"{{customerBaseUrl}}/api/customers/{{customerId}}"}},
+      {"name":"Create customer","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"fullName\":\"Postman Demo\",\"email\":\"postman.demo@example.test\",\"phone\":\"9000000000\",\"monthlyIncome\":50000,\"employmentType\":\"SALARIED\"}"},"url":"{{customerBaseUrl}}/api/customers"}}
+    ]},
+    {"name":"Loans","item":[
+      {"name":"List loans","request":{"method":"GET","url":"{{loanBaseUrl}}/api/loans"}},
+      {"name":"Create loan","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"customerId\":1,\"loanAmount\":150000,\"interestRate\":10.5,\"tenureMonths\":24,\"loanType\":\"PERSONAL\",\"loanStatus\":\"PENDING\",\"applicationDate\":\"2026-12-10\"}"},"url":"{{loanBaseUrl}}/api/loans"}}
+    ]}
+  ]
+}

@@ -1,42 +1,179 @@
-<div class="page-container">
+<div class="customers-page">
+
+  <!-- Page Header -->
   <div class="page-header">
     <div>
-      <h1>Customers</h1>
-      <p>Manage and view registered customers.</p>
+      <h1>Customer Management</h1>
+      <p>Manage and monitor all registered customers.</p>
     </div>
   </div>
 
-  <div class="table-container">
+  <!-- Create Customer Form -->
+  <div class="customer-form">
+
+    <h2>Add New Customer</h2>
+    <p class="form-description">
+      Enter customer details to create a new customer record.
+    </p>
+
+    <form (ngSubmit)="createCustomer()" #customerForm="ngForm">
+
+      <div class="form-grid">
+
+        <!-- Full Name -->
+        <div class="form-group">
+          <label>Full Name</label>
+          <input
+            type="text"
+            name="fullName"
+            placeholder="Enter full name"
+            [(ngModel)]="newCustomer.fullName"
+            required
+          />
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label>Email Address</label>
+          <input
+            type="email"
+            name="email"
+            placeholder="Enter email address"
+            [(ngModel)]="newCustomer.email"
+            required
+          />
+        </div>
+
+        <!-- Phone -->
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input
+            type="text"
+            name="phone"
+            placeholder="Enter phone number"
+            [(ngModel)]="newCustomer.phone"
+            required
+          />
+        </div>
+
+        <!-- Monthly Income -->
+        <div class="form-group">
+          <label>Monthly Income (₹)</label>
+          <input
+            type="number"
+            name="monthlyIncome"
+            placeholder="Enter monthly income"
+            [(ngModel)]="newCustomer.monthlyIncome"
+            min="1"
+            required
+          />
+        </div>
+
+        <!-- Employment Type -->
+        <div class="form-group">
+          <label>Employment Type</label>
+          <select
+            name="employmentType"
+            [(ngModel)]="newCustomer.employmentType"
+            required
+          >
+            <option value="">Select employment type</option>
+            <option value="SALARIED">Salaried</option>
+            <option value="SELF_EMPLOYED">Self Employed</option>
+            <option value="BUSINESS">Business</option>
+          </select>
+        </div>
+
+      </div>
+
+      <button
+        type="submit"
+        class="submit-btn"
+        [disabled]="customerForm.invalid"
+      >
+        + Create Customer
+      </button>
+
+    </form>
+
+    <!-- Success Message -->
+    <div *ngIf="successMessage" class="success-message">
+      {{ successMessage }}
+    </div>
+
+    <!-- Error Message -->
     <div *ngIf="errorMessage" class="error-message">
       {{ errorMessage }}
     </div>
 
-    <table *ngIf="customers.length > 0">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Full Name</th>
-          <th>Email</th>
-          <th>Phone</th>
-          <th>Monthly Income</th>
-          <th>Employment Type</th>
-        </tr>
-      </thead>
-
-      <tbody>
-        <tr *ngFor="let customer of customers">
-          <td>{{ customer.id }}</td>
-          <td>{{ customer.fullName }}</td>
-          <td>{{ customer.email }}</td>
-          <td>{{ customer.phone }}</td>
-          <td>₹{{ customer.monthlyIncome }}</td>
-          <td>{{ customer.employmentType }}</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <p *ngIf="customers.length === 0 && !errorMessage">
-      No customers found.
-    </p>
   </div>
+
+  <!-- Customer List -->
+  <div class="customer-list">
+
+    <div class="list-header">
+      <div>
+        <h2>Registered Customers</h2>
+        <p>All customers stored in the FinCore system.</p>
+      </div>
+
+      <span class="customer-count">
+        Total: {{ customers.length }}
+      </span>
+    </div>
+
+    <!-- Loading / Error -->
+    <div *ngIf="customers.length === 0 && !errorMessage"
+         class="empty-state">
+      No customers found.
+    </div>
+
+    <!-- Customer Table -->
+    <div class="table-container" *ngIf="customers.length > 0">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Monthly Income</th>
+            <th>Employment Type</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let customer of customers">
+
+            <td>#{{ customer.id }}</td>
+
+            <td class="customer-name">
+              {{ customer.fullName }}
+            </td>
+
+            <td>{{ customer.email }}</td>
+
+            <td>{{ customer.phone }}</td>
+
+            <td>
+              {{ customer.monthlyIncome | currency:'INR':'symbol':'1.0-0' }}
+            </td>
+
+            <td>
+              <span class="employment-badge">
+                {{ customer.employmentType }}
+              </span>
+            </td>
+
+          </tr>
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
 </div>
