@@ -1,5 +1,6 @@
 package com.fincore.loan_service.controller;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
@@ -8,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 
 import com.fincore.loan_service.entity.Loan;
 import com.fincore.loan_service.service.LoanService;
+
 
 @RestController
 @RequestMapping("/api/loans")
@@ -66,4 +68,13 @@ public class LoanController {
 
         return ResponseEntity.noContent().build();
     }
+    // Calculate Loan EMI
+@GetMapping("/{id}/emi")
+public ResponseEntity<BigDecimal> calculateEMI(
+        @PathVariable Long id) {
+
+    BigDecimal emi = loanService.calculateEMI(id);
+
+    return ResponseEntity.ok(emi);
+}
 }
